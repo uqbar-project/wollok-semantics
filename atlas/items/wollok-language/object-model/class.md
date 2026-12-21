@@ -34,6 +34,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | `superclass` | Class | zero or one | Class whose state and behavior are inherited; every Class except `Object` has `Object` as its explicit or implicit root |
 | `mixins` | Mixin | zero or many | Reusable behavior and state composed into the Class hierarchy |
+| `linearization` | [[wollok.language.object-model.linearization\|Linearization]] | one | Ordered contribution sequence used for Fields, Method lookup, Instantiation, and `super()` |
 | `fields` | [[wollok.language.object-model.field\|Field]] | zero or many | State declarations contributed by the Class |
 | `methods` | [[wollok.language.object-model.method\|Method]] | zero or many | Behavior declarations contributed by the Class |
 | `instances` | [[wollok.language.object-model.object\|Object]] | zero or many | Distinct Objects successfully created from the Class |

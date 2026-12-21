@@ -57,17 +57,30 @@ At least one valid source must cover every required Field.
 
 ## Composition And Order
 
-The initialization domain is the Class's complete linearized composition, not only its locally
-declared Fields. It includes Fields contributed by Mixins and superclasses.
+The initialization domain is the Class's complete
+[[wollok.language.object-model.linearization|Linearization]], not only its locally declared Fields.
+It includes Fields contributed by Mixins and superclasses.
 
 The order must respect both:
 
-- the language's linearization of Class, Mixin, and superclass contributions;
-- dependencies between Field initialization expressions.
+- the language's Linearization of Class, Mixin, and superclass contributions;
+- the availability required when one Field initialization reads another Field.
 
-A Field initialization expression can observe the new Object as `self`, so ordering is semantically
-observable whenever one Field depends on another. Declaration order within a contribution is
-therefore not merely source formatting.
+A Field initialization expression can observe the new Object as `self`, so declaration order and
+evaluation availability are semantically observable. However, linearized collection order is not
+necessarily eager evaluation order: an implementation may register a Field's initialization as a
+lazy computation and force it when the binding is read.
+
+## Field Dependencies
+
+A `dependsOn` relation can be inferred when a Field initialization reads another Field. Wollok does
+not require implementations to construct an explicit dependency graph before Instantiation, and a
+cycle in the wider object graph is not invalid by itself. Global Objects and global instances may
+refer to one another through lazy bindings.
+
+Initialization fails when resolving a demanded value recursively forces the same unresolved Field
+without reaching an Established value. A linter may approximate this rule by building a dependency
+graph, distinguishing safe lazy cycles from cycles that must be forced during initialization.
 
 ## Initialization Protocol
 
@@ -87,7 +100,7 @@ successfully.
 | `derived-input-only` | Every supplied named input corresponds to an effective Field |
 | `complete-coverage` | Every required effective Field has an initialization source |
 | `single-binding` | Exactly one binding is created for each effective Field of the new Object |
-| `dependency-order` | A Field default is not evaluated before the Field values it requires are available |
+| `dependency-resolution` | Forcing a Field initialization must resolve every demanded Field without recursively forcing an unresolved binding |
 | `composition-complete` | Field establishment covers local, Mixin-contributed, and inherited Fields |
 | `initialized-result` | The returned Object satisfies the post-initialization invariants of all its Fields |
 
@@ -102,6 +115,7 @@ fails, or `initialize()` fails.
 - [`wollok-language` Class instantiation sanity suite](https://github.com/uqbar-project/wollok-language/blob/b23cbf08b38c56f8e1832504012c413eaf0eaec2/test/sanity/classes/instantiation.wtest)
 - [`wollok-language` dependent Field order](https://github.com/uqbar-project/wollok-language/blob/b23cbf08b38c56f8e1832504012c413eaf0eaec2/test/sanity/classes/methodsInitialization.wtest)
 - [`wollok-language` lazy and cyclic initialization evidence](https://github.com/uqbar-project/wollok-language/blob/b23cbf08b38c56f8e1832504012c413eaf0eaec2/test/sanity/lazy/lazyInitialize.wtest)
+- [`wollok-language` permitted and rejected cyclic references](https://github.com/uqbar-project/wollok-language/blob/b23cbf08b38c56f8e1832504012c413eaf0eaec2/test/sanity/lazy/cyclicReferences.wtest)
 - [`wollok-ts` hierarchy linearization and effective Fields](https://github.com/uqbar-project/wollok-ts/blob/a17a505a9f6502c4e68fd5f90de04780537fdd44/src/model.ts#L468-L540)
 - [`wollok-ts` Instantiation execution](https://github.com/uqbar-project/wollok-ts/blob/a17a505a9f6502c4e68fd5f90de04780537fdd44/src/interpreter/runtimeModel.ts#L580-L605)
 - [`wollok-ts` Field establishment and initialize invocation](https://github.com/uqbar-project/wollok-ts/blob/a17a505a9f6502c4e68fd5f90de04780537fdd44/src/interpreter/runtimeModel.ts#L793-L829)

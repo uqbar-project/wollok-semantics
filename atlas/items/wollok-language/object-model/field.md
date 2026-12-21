@@ -20,7 +20,7 @@ must establish the binding during [[wollok.language.object-model.instantiation|I
 | --- | --- | --- | --- |
 | `declaredBy` | Class, Mixin, or named Object | one | Declaration that contributes the Field |
 | `defaultExpression` | Expression | zero or one | Expression used when no more specific initialization value is supplied |
-| `dependsOn` | Field | zero or many | Fields whose established values are required to evaluate this Field's initialization |
+| `dependsOn` | Field | zero or many | Inferred dependency when initialization reads another Field; it need not be stored as declared metadata |
 
 ## States
 
@@ -50,7 +50,7 @@ with `null` moves it to `Established`.
 | `established-before-publication` | Every effective Field is Established before Instantiation exposes the Object as its result |
 | `always-established-after-instantiation` | No operation may return an established Field to the Unestablished state |
 | `constant-after-establishment` | A constant Field cannot be assigned after its initial value has been established |
-| `dependency-availability` | An initialization expression may read only Field bindings whose values are available at that point in the initialization order |
+| `dependency-resolution` | Reading another Field during initialization must resolve to a value without recursively forcing an unresolved binding |
 
 ## Initialization Metadata
 
