@@ -20,8 +20,9 @@ flowchart LR
   Mixins["Mixins"] -->|compose members into| Class
   Fields["Fields"] -->|declare state| Class
   Methods["Methods"] -->|declare behavior| Class
-  New["new Class(named arguments)"] -->|instantiates| Class
-  Class -->|creates| Object["Object"]
+  New["new Class(named arguments)"] -->|requests| Instantiation["Instantiation"]
+  Class -->|provides effective Fields to| Instantiation
+  Instantiation -->|creates| Object["Object"]
   Arguments["Named arguments"] -->|initialize Fields| Object
   Defaults["Field defaults"] -->|initialize remaining Fields| Object
   Object -->|receives initialize| Initialize["initialize Method"]
@@ -33,7 +34,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | `superclass` | Class | zero or one | Class whose state and behavior are inherited; every Class except `Object` has `Object` as its explicit or implicit root |
 | `mixins` | Mixin | zero or many | Reusable behavior and state composed into the Class hierarchy |
-| `fields` | Field | zero or many | State declarations contributed by the Class |
+| `fields` | [[wollok.language.object-model.field\|Field]] | zero or many | State declarations contributed by the Class |
 | `methods` | [[wollok.language.object-model.method\|Method]] | zero or many | Behavior declarations contributed by the Class |
 | `instances` | [[wollok.language.object-model.object\|Object]] | zero or many | Distinct Objects successfully created from the Class |
 
@@ -41,7 +42,7 @@ flowchart LR
 
 | Behavior | Inputs | Result | Meaning |
 | --- | --- | --- | --- |
-| `instantiate` | named Field arguments | new Object | Creates an Object, establishes all inherited and local Field bindings, then sends `initialize` |
+| [[wollok.language.object-model.instantiation\|`instantiate`]] | input surface derived from effective Fields | new Object | Executes the Instantiation contract for this Class |
 | `selectMethod` | message name and argument count | Method or no match | Chooses the first matching concrete Method in the Class hierarchy |
 | `resolveField` | Field name | Field or no match | Resolves a local or inherited Field declaration |
 | `inherits` | another Class or Mixin | Boolean | Answers whether that declaration participates in this Class's hierarchy |
@@ -67,15 +68,13 @@ subclass becomes instantiable by implementing every remaining abstract Method.
 
 ## Instantiation
 
-`new` accepts named arguments corresponding to Fields, including inherited Fields. Instantiation
-is rejected when its target is not a Class, when the Class is abstract, when an argument names no
-Field, or when a required Field has neither an argument, a default expression, nor initialization
-through `initialize`.
+`new` accepts the named input surface derived by
+[[wollok.language.object-model.instantiation|Instantiation]] from every effective Field contributed
+by the Class composition. This includes local, Mixin-contributed, and inherited Fields.
 
-For each Field, an explicit `new` argument takes precedence over its inherited or declared default.
-Default expressions are evaluated in the context of the new Object. After all Field bindings have
-been established, the Object receives the zero-argument `initialize` message. This is an
-initialization protocol rather than a constructor selected by positional signature.
+Instantiation is an initialization protocol rather than constructor selection by positional
+signature. Its own Operation describes input derivation, Field coverage, ordering, failures, and
+postconditions.
 
 ## Evidence
 

@@ -31,7 +31,7 @@ flowchart LR
 | Relation | Target | Cardinality | Meaning |
 | --- | --- | --- | --- |
 | `class` | [[wollok.language.object-model.class\|Class]] | zero or one | Class from which the Object was instantiated; named objects are declared directly |
-| `state` | Field | zero or many | Per-object bindings that hold its state |
+| `state` | [[wollok.language.object-model.field\|Field]] | zero or many | Per-object bindings that hold its state |
 | `behavior` | [[wollok.language.object-model.method\|Method]] | zero or many | Methods available through the defining declaration and its inherited hierarchy |
 | `receives` | [[wollok.language.object-model.message-send\|Message Send]] | zero or many | Interactions for which this Object is the receiver |
 

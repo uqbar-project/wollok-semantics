@@ -7,7 +7,7 @@ status: shaping
 horizon: now
 ---
 
-A Property is a Field whose value is exposed through object messages. Reading a Property sends its
+A Property is a [[wollok.language.object-model.field|Field]] whose value is exposed through object messages. Reading a Property sends its
 generated accessor message rather than introducing a separate storage mechanism. A mutable
 Property also exposes a generated mutation message; a constant Property exposes only reading after
 initialization.
