@@ -52,6 +52,16 @@ declaration does not contribute the same member set more than once.
 Linearization chooses declaration precedence. It does not by itself decide when a lazy Field
 expression is forced or whether a runtime dependency between Field values terminates.
 
+## Pending Review
+
+```atlas-assertion
+{
+  "statement": "At the cited Wollok TS revision, ObjectMirror.instanceVariables() returns mirrors in the order of the target module’s allFields sequence.",
+  "question": "Should Wollok guarantee that reflection enumerates instance variables in effective field order, or may implementations choose their own order?",
+  "evidence": "https://github.com/uqbar-project/wollok-ts/blob/a17a505a9f6502c4e68fd5f90de04780537fdd44/src/wre/mirror.ts#L20-L26"
+}
+```
+
 ## Invariants
 
 | Rule | Constraint |
