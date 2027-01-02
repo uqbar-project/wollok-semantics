@@ -71,6 +71,16 @@ Linearization is observable through its effects on behavior, Fields, and initial
 
 No evidence was found for public reflective operations named `mixins`, `superclass`, or `linearization`. Whether an API directly exposing those relations or their order exists, and what contract it would have, remain unconfirmed.
 
+## Pending Review
+
+```atlas-assertion
+{
+  "statement": "At the cited Wollok TS revision, ObjectMirror.instanceVariables() returns mirrors in the order of the target module’s allFields sequence.",
+  "question": "Should Wollok guarantee that reflection enumerates instance variables in effective field order, or may implementations choose their own order?",
+  "evidence": "https://github.com/uqbar-project/wollok-ts/blob/a17a505a9f6502c4e68fd5f90de04780537fdd44/src/wre/mirror.ts#L20-L26"
+}
+```
+
 ## Evidence status
 
 **Confirmed by language tests:** declared Mixin order affects `super()` continuation; the superclass follows Mixins; shared ancestors are visited once in the tested hierarchy cases; named composition arguments initialize inherited and Mixin Fields; `initialize()` can continue through `super()`; a Class with unresolved abstract Methods cannot be instantiated; instance reflection can read variables.
